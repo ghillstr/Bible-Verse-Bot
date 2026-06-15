@@ -12,15 +12,8 @@ const twitterClient = new Twitter({
 });
 
 const newVerseToday = async () => {
-    const dayAgo = new Date(new Date().getTime()- 1000 * 60 * 60 * 24).toISOString();
-
     try{
-        
-
-       const response = await fetch(`https://beta.ourmanna.com/api/v1/get/?format=text${dayAgo}`
-       
-
-       )
+       const response = await fetch(`https://beta.ourmanna.com/api/v1/get/?format=text`)
        const text = await response.text();
 
      
@@ -55,4 +48,4 @@ const shareVerse = async () => {
 
 shareVerse();
 
-setInterval(shareVerse, 1000 * 60 * 60 * 24) // Share every hour
+setInterval(shareVerse, 1000 * 60 * 60) // Share every hour
